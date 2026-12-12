@@ -1,6 +1,6 @@
 # Tackle Grokbot
 
-`jordandalton/tackle-grokbot` adds named Cursor automation webhooks to Laravel Tackle. Register any number of bots with instructions, let the agent discover and invoke them, and inspect delivery history.
+`freddymx/tackle-grokbot` adds named Cursor automation webhooks to Laravel Tackle. Register any number of bots with instructions, let the agent discover and invoke them, and inspect delivery history.
 
 Requires PHP 8.3+, Laravel 12/13, and Laravel Tackle ^1.56.8. Tackle 1.56.8 adds automatic discovery of package tools through the `tackle.tools` container tag.
 
@@ -12,7 +12,7 @@ With Tackle 1.56.9 or later, install and set up Grokbot in one command:
 php artisan tackle:install grokbot
 ```
 
-This installs `jordandalton/tackle-grokbot:^0.1.1` as a development dependency, then starts `grokbot:install` in a fresh Artisan process. Use `--no-dev` to install it as a production dependency. If the package is already installed with its setup command, Composer is skipped and setup runs again.
+This installs `freddymx/tackle-grokbot:^2.0` as a development dependency, then starts `grokbot:install` in a fresh Artisan process. Use `--no-dev` to install it as a production dependency. If the package is already installed with its setup command, Composer is skipped and setup runs again.
 
 For unattended production setup:
 
@@ -25,7 +25,7 @@ Registration is offered only in an interactive terminal. Without a TTY, setup ru
 Alternatively, install the package directly (also supported with Tackle 1.56.8):
 
 ```bash
-composer require jordandalton/tackle-grokbot:^0.1.1 -W
+composer require freddymx/tackle-grokbot:^0.1.1 -W
 php artisan grokbot:install
 ```
 
@@ -79,3 +79,15 @@ From this package directory, using the sibling Tackle checkout’s installed dep
 ```
 
 With this package’s own Composer dependencies installed, run `composer test`. Tests fake HTTP; no live automation is triggered.
+
+## Attribution
+
+This package is a fork of
+[jordandalton/tackle-grokbot](https://github.com/JordanDalton/tackle-grokbot),
+by Jordan Dalton, under the same MIT licence. It targets the
+[freddymx/laravel-tackle](https://github.com/freddymx/laravel-tackle) fork of
+the harness it extends.
+
+## License
+
+MIT

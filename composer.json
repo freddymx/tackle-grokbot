@@ -1,15 +1,27 @@
 {
-    "name": "jordandalton/tackle-grokbot",
+    "name": "freddymx/tackle-grokbot",
     "description": "Named webhook automations and delivery history for Laravel Tackle.",
     "type": "library",
     "license": "MIT",
+    "authors": [
+        {
+            "name": "Alfredo Pineda",
+            "email": "freddy@canariasnetworks.com",
+            "role": "Maintainer"
+        },
+        {
+            "name": "Jordan Dalton",
+            "email": "jordan.dalton@ymail.com",
+            "role": "Original author"
+        }
+    ],
     "require": {
-        "php": "^8.3",
-        "jordandalton/laravel-tackle": "^1.56.8"
+        "php": "^8.4",
+        "freddymx/laravel-tackle": "^2.0"
     },
     "require-dev": {
-        "orchestra/testbench": "^10.0",
-        "phpunit/phpunit": "^11.0",
+        "orchestra/testbench": "^11.0",
+        "phpunit/phpunit": "^11.0 || ^12.0",
         "laravel/pint": "^1.0"
     },
     "autoload": {
@@ -24,12 +36,15 @@
     },
     "extra": {
         "laravel": {
-            "providers": [
-                "Grokbot\\GrokbotServiceProvider"
-            ]
+            "providers": ["Grokbot\\GrokbotServiceProvider"]
         }
     },
     "scripts": {
         "test": "phpunit"
-    }
+    },
+    "support": {
+        "issues": "https://github.com/freddymx/tackle-grokbot/issues",
+        "source": "https://github.com/freddymx/tackle-grokbot"
+    },
+    "homepage": "https://github.com/freddymx/tackle-grokbot"
 }
