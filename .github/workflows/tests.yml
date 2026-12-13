@@ -28,14 +28,20 @@ jobs:
           extensions: mbstring, pdo_sqlite
           coverage: none
 
-      - name: Install Tackle core from source
-        run: |
-          composer config repositories.tackle vcs https://github.com/freddymx/laravel-tackle.git
-          composer require "freddymx/laravel-tackle:^2.0" -W --no-interaction --no-progress
+      - name: Cache Composer packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache
+          key: composer-${{ matrix.php }}-${{ hashFiles('composer.json') }}
+          restore-keys: composer-${{ matrix.php }}-
+
+      - name: Install dependencies
+        run: composer update --prefer-dist --no-interaction --no-progress
 
       - name: Report resolved versions
         run: |
           composer show freddymx/laravel-tackle | grep versions
+          composer show laravel/framework | grep versions
 
       - run: composer test
       - run: vendor/bin/pint --test
